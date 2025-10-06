@@ -1374,16 +1374,16 @@ void ledStripUpdate(timeUs_t currentTimeUs)
         schedulerIgnoreTaskExecRate();
     }
 
-    if (!isWS2811LedStripReady()) {
-        // Call schedulerIgnoreTaskExecTime() unless data is being processed
-        schedulerIgnoreTaskExecTime();
-        return;
-    }
-
     if (ledStripEnabled && IS_RC_MODE_ACTIVE(BOXLEDLOW)) {
         ledStripDisable();
     } else if (!IS_RC_MODE_ACTIVE(BOXLEDLOW)) {
         ledStripEnable();
+    }
+
+    if (!isWS2811LedStripReady()) {
+        // Call schedulerIgnoreTaskExecTime() unless data is being processed
+        schedulerIgnoreTaskExecTime();
+        return;
     }
 
     if (ledStripEnabled) {

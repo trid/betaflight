@@ -772,10 +772,6 @@ void init(void)
 
 #ifdef USE_LED_STRIP
     ledStripInit();
-
-    if (featureIsEnabled(FEATURE_LED_STRIP)) {
-        ledStripEnable();
-    }
 #endif
 
 #ifdef USE_ESC_SENSOR
